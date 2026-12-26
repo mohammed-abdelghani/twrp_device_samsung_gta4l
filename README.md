@@ -2,7 +2,7 @@
 
 [![TWRP build](https://github.com/mohammed-abdelghani/twrp_device_samsung_gta4l/actions/workflows/twrp.yml/badge.svg?branch=main)](https://github.com/mohammed-abdelghani/twrp_device_samsung_gta4l/actions/workflows/twrp.yml)
 
-TWRP device tree for the Samsung Galaxy Tab A7 2020 Wi-Fi (`SM-T505`, codename `gta4l`) based on TWRP's Android 12.1 minimal manifest. It builds `recovery.img` and `boot.img` artifacts for installing a custom recovery used for backup, restore, flashing, and partition maintenance.
+TWRP device tree for the Samsung Galaxy Tab A7 2020 LTE (`SM-T505`, codename `gta4l`) based on TWRP's Android 12.1 minimal manifest. It builds `recovery.img` and `boot.img` artifacts for installing a custom recovery used for backup, restore, flashing, and partition maintenance.
 
 ## Contents
 
@@ -21,7 +21,7 @@ TWRP device tree for the Samsung Galaxy Tab A7 2020 Wi-Fi (`SM-T505`, codename `
 
 | Item | Value |
 | --- | --- |
-| Device | Samsung Galaxy Tab A7 2020 Wi-Fi |
+| Device | Samsung Galaxy Tab A7 2020 LTE |
 | Model | `SM-T505` |
 | Codename | `gta4l` |
 | SoC platform | Qualcomm `bengal` / Adreno 610 |
