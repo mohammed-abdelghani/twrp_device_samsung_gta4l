@@ -1,0 +1,16 @@
+# Build output
+out/
+soong/
+*.o
+*.a
+*.so.*.d
+
+# IDE / editor
+.idea/
+*.swp
+*~
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
