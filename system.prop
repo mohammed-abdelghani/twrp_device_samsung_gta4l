@@ -1,6 +1,45 @@
+#
+# Copyright (C) 2024 The Android Open Source Project
+# Copyright (C) 2024 The TWRP Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# Gatekeeper, Encryption
+fbe.metadata.wrappedkey=true
+vendor.gatekeeper.disable_spu=true
+keymaster_ver=4.0
+# Platform
 ro.display.series=Samsung Galaxy Tab A7 2020
-ro.boot.bootdevice=4744000.sdhci
 ro.board.platform=bengal
+ro.boot.bootdevice=4744000.sdhci
 sys.usb.controller=4e00000.dwc3
+# FUSE passthrough
+persist.sys.fuse.passthrough.enable=true
+# Crypto
+ro.crypto.metadata_init_delete_all_keys.enabled=false
+ro.crypto.volume.metadata.method=dm-default-key
+ro.crypto.dm_default_key.options_format.version=2
+ro.security.keystore.keytype=sakm,gak
+ro.hardware.keystore=mdfpp
+ro.hardware.gatekeeper=mdfpp
+# USB
+vendor.usb.use_ffs_mtp=1
+persist.sys.usb.config=mtp,adb
+persist.sys.isUsbOtgEnabled=true
+# Dynamic Partitions
 ro.boot.dynamic_partitions=true
-ro.sf.hwrotation=270
+# Charger suspend
+ro.charger.enable_suspend=1
+# ADB
+ro.adb.secure=0

@@ -43,7 +43,7 @@ ENABLE_SCHEDBOOST := true
 TARGET_OTA_ASSERT_DEVICE := gta4l
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := SRPTD23A003
+TARGET_BOOTLOADER_BOARD_NAME := bengal
 BOARD_VENDOR := samsung
 TARGET_SOC := bengal
 TARGET_NO_BOOTLOADER := true
@@ -51,19 +51,20 @@ TARGET_NO_RADIOIMAGE := true
 TARGET_USES_UEFI := true
 
 # Dynamic Partitions
-BOARD_SUPER_PARTITION_SIZE := 5729419264
+BOARD_SUPER_PARTITION_SIZE := 5754585088
 BOARD_SUPER_PARTITION_GROUPS := samsung_dynamic_partitions
-BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 5725224960
+BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 5750390784
 BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor product odm
 
 # File systems
 BOARD_FLASH_BLOCK_SIZE := 262144
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 23509056512
-BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
+BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 100663296
+BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_METADATAIMAGE_PARTITION_SIZE := 16777216
-BOARD_DTBOIMG_PARTITION_SIZE := 0x01800000
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x06000000
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x062C0000
+BOARD_CACHEIMAGE_PARTITION_SIZE := 209715200
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 23484415488
+BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 
 BOARD_USES_PRODUCTIMAGE := true
 BOARD_HAS_LARGE_FILESYSTEM := true
@@ -83,21 +84,7 @@ TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 
-BOARD_KERNEL_CMDLINE := \
-    console=ttyMSM0,115200n8 \
-    earlycon=msm_geni_serial,0x4a90000 \
-    androidboot.console=ttyMSM0 \
-    androidboot.hardware=qcom \
-    androidboot.memcg=1 \
-    lpm_levels.sleep_disabled=1 \
-    msm_rtb.filter=0x237 \
-    firmware_class.path=/vendor/firmware_mnt/image \
-    service_locator.enable=1 \
-    swiotlb=2048 \
-    loop.max_part=7 \
-    video=vfb:640x400,bpp=32,memsize=3072000 \
-    androidboot.selinux=permissive \
-    audit=0
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 loop.max_part=7 firmware_class.path=/vendor/firmware_mnt/image
 
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_INCLUDE_RECOVERY_DTBO := true
@@ -120,6 +107,25 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --board $(TARGET_BOOTLOADER_BOARD_NAME)
 BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 
+# Appends SEANDROIDENFORCE and then AVB-signs the image. The stock Samsung
+# bootloader expects both, and the reference image uses the AOSP test key.
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
+
+# AVB
+BOARD_AVB_ENABLE := false
+BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_BOOT_ROLLBACK_INDEX := 0
+BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 0
+BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 0
+BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 0
+
+# The reference image's AVB salt. It is a public value and makes the
+# signature deterministic for a given image.
+TW_AVB_SALT ?= 8d1839869592211a0c47183dc721541fbfa92c3642923ddadbbfdbad7f5ee68e
+
 # Platform
 TARGET_BOARD_PLATFORM := bengal
 BOARD_USES_QCOM_HARDWARE := true
@@ -131,8 +137,6 @@ QCOM_BOARD_PLATFORMS += bengal
 # Recovery
 BOARD_HAS_NO_SELECT_BUTTON := true
 BOARD_SUPPRESS_SECURE_ERASE := true
-BOARD_HAS_FLIPPED_SCREEN := true
-RECOVERY_SDCARD_ON_DATA := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 TARGET_RECOVERY_WIPE := $(DEVICE_PATH)/recovery/root/system/etc/recovery.wipe
 TARGET_RECOVERY_QCOM_RTC_FIX := true
@@ -140,6 +144,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_DEVICE_MODULES += debuggerd
 TARGET_USES_LOGD := true
 TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file
+RECOVERY_SDCARD_ON_DATA := true
+BOARD_HAS_DOWNLOAD_MODE := true
 
 # Encryption
 PLATFORM_VERSION := 12.1.0
@@ -152,11 +158,19 @@ PRODUCT_ENFORCE_VINTF_MANIFEST := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
 
 # TWRP Configuration
-TW_DEVICE_VERSION := 1_MRX7014
-TW_THEME := portrait_hdpi
+TW_DEVICE_VERSION := gta4l
+TW_THEME := landscape_hdpi
+# The panel is natively 1200x2000. Rotate the 2000x1200 UI by 270 degrees and
+# apply the matching touch transforms; the public reference has the same
+# compiled-in values (TW_ROTATION=270, SWAP_XY and FLIP_Y).
+TW_ROTATION := 270
+RECOVERY_TOUCHSCREEN_SWAP_XY := true
+RECOVERY_TOUCHSCREEN_FLIP_Y := true
 TW_EXTRA_LANGUAGES := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 160
 TW_NO_REBOOT_BOOTLOADER := true
 TW_HAS_DOWNLOAD_MODE := true
 TW_USE_TOOLBOX := true
@@ -167,9 +181,14 @@ TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_NO_BIND_SYSTEM := true
-TW_NO_EXFAT := false
-TW_NO_EXFAT_FUSE := false
+TW_INCLUDE_EXFAT := true
+TW_INCLUDE_FUSE_EXFAT := true
 TW_NO_HAPTICS := true
 TW_NO_LEGACY_PROPS := true
+TW_HAS_MTP := true
+TW_INCLUDE_FASTBOOTD := true
+TW_HAS_FASTBOOTD := true
+TW_SUPPORT_INPUT_AIDL := true
+TW_SUPPORT_INPUT_HIDL := true
 TWRP_INCLUDE_LOGCAT := true
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true

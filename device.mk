@@ -35,6 +35,7 @@ PRODUCT_PACKAGES += \
     android.hardware.boot@1.0-impl.recovery \
     bootctrl.$(PRODUCT_PLATFORM) \
     bootctrl.$(PRODUCT_PLATFORM).recovery \
+    fastbootd
 
 # qcom decryption
 PRODUCT_PACKAGES_ENG += \
@@ -48,3 +49,7 @@ PRODUCT_SOONG_NAMESPACES += \
 # tzdata
 PRODUCT_PACKAGES_ENG += \
     tzdata_twrp
+
+# Screen geometry in portrait orientation.
+TARGET_SCREEN_WIDTH := 2000
+TARGET_SCREEN_HEIGHT := 1200

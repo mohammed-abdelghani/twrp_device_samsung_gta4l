@@ -8,6 +8,7 @@ on:
       - '**.mk'
       - 'recovery/**'
       - 'prebuilt/**'
+      - 'tools/**'
       - 'system.prop'
       - 'twrp.dependencies'
       - '.github/workflows/twrp.yml'
@@ -78,9 +79,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: twrp-gta4l-recovery
-          path: |
-            twrp/out/target/product/gta4l/recovery.img
-            twrp/out/target/product/gta4l/boot.img
+          path: twrp/out/target/product/gta4l/recovery.img
           if-no-files-found: error
           compression-level: 0
 

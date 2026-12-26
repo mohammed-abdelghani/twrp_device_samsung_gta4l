@@ -25,7 +25,6 @@ Expected artifacts:
 
 ```text
 out/target/product/gta4l/recovery.img
-out/target/product/gta4l/boot.img
 ```
 
 For docs-only changes, run `git diff --check` and keep the README commands copy-pasteable.
@@ -34,7 +33,7 @@ For docs-only changes, run `git diff --check` and keep the README commands copy-
 
 - [ ] Change is limited to the intended files
 - [ ] Build succeeds, or the PR explains why it could not be run
-- [ ] `recovery.img`/`boot.img` were produced when build changes were made
+- [ ] `recovery.img` was produced when build changes were made
 - [ ] No secrets or generated files are included
 - [ ] Commit messages describe the device/recovery behavior being changed
 

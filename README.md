@@ -2,7 +2,7 @@
 
 [![TWRP build](https://github.com/mohammed-abdelghani/twrp_device_samsung_gta4l/actions/workflows/twrp.yml/badge.svg?branch=main)](https://github.com/mohammed-abdelghani/twrp_device_samsung_gta4l/actions/workflows/twrp.yml)
 
-TWRP device tree for the Samsung Galaxy Tab A7 2020 LTE (`SM-T505`, codename `gta4l`) based on TWRP's Android 12.1 minimal manifest. It builds `recovery.img` and `boot.img` artifacts for installing a custom recovery used for backup, restore, flashing, and partition maintenance.
+TWRP device tree for the Samsung Galaxy Tab A7 2020 LTE (`SM-T505`, codename `gta4l`) based on TWRP's Android 12.1 minimal manifest. It builds a signed `recovery.img` artifact for installing a custom recovery used for backup, restore, flashing, and partition maintenance.
 
 ## Contents
 
@@ -98,16 +98,15 @@ A successful build creates:
 
 ```text
 out/target/product/gta4l/recovery.img
-out/target/product/gta4l/boot.img
 ```
 
-Verify the artifacts:
+Verify the artifact:
 
 ```bash
-ls -lh out/target/product/gta4l/recovery.img out/target/product/gta4l/boot.img
+ls -lh out/target/product/gta4l/recovery.img
 ```
 
-The GitHub Actions workflow uploads the same two files as the `twrp-gta4l-recovery` artifact on successful builds.
+The GitHub Actions workflow uploads `recovery.img` as the `twrp-gta4l-recovery` artifact on successful builds.
 
 ## Install on device
 
@@ -122,7 +121,7 @@ fastboot reboot recovery
 
 For Samsung download mode, package/flash through the supported Samsung toolchain instead of using fastboot.
 
-> Security note: `BoardConfig.mk` sets `androidboot.selinux=permissive` for this recovery. Use the image only for recovery operations and reflash stock images when finished.
+> Security note: the recovery image is AVB-signed with the AOSP test key and carries `SEANDROIDENFORCE`, matching the stock Samsung bootloader layout. Use the image only for recovery operations and reflash stock images when finished.
 
 ## Project structure
 
@@ -136,7 +135,7 @@ For Samsung download mode, package/flash through the supported Samsung toolchain
 | `twrp.dependencies` | Extra TWRP dependencies fetched by roomservice during `lunch`. |
 | `prebuilt/` | Prebuilt kernel, DTB, and DTBO images. |
 | `recovery/` | Recovery init scripts, fstab/wipe config, flags, and bundled firmware/libs. |
-| `.github/workflows/twrp.yml` | CI build that produces `recovery.img` and `boot.img`. |
+| `.github/workflows/twrp.yml` | CI build that produces `recovery.img`. |
 
 ## Configuration and environment
 
@@ -153,8 +152,8 @@ This project does not require API keys, passwords, or signing secrets.
 
 There are no unit tests in this device tree. Validation is the end-to-end Android/TWRP build:
 
-- CI: `.github/workflows/twrp.yml` builds `twrp_gta4l-eng` on Ubuntu and uploads `recovery.img`/`boot.img`.
-- Local smoke test: run the build commands above, then confirm both output images exist.
+- CI: `.github/workflows/twrp.yml` builds `twrp_gta4l-eng` on Ubuntu and uploads `recovery.img`.
+- Local smoke test: run the build commands above, then confirm the output image exists.
 - For documentation-only changes, `git diff --check` should be clean.
 
 ## Contributing and issues
