@@ -72,15 +72,15 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_gta4l-eng
-          m bootimage -j4
+          m recoveryimage -j4
 
       - name: Upload image
         uses: actions/upload-artifact@v4
         with:
-          name: twrp-gta4l
+          name: twrp-gta4l-recovery
           path: |
-            twrp/out/target/product/gta4l/boot.img
             twrp/out/target/product/gta4l/recovery.img
+            twrp/out/target/product/gta4l/boot.img
           if-no-files-found: error
           compression-level: 0
 
