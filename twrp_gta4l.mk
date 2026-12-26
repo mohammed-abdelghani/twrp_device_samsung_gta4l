@@ -17,6 +17,8 @@
 
 PRODUCT_RELEASE_NAME := gta4l
 
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
+
 # Inherit from twrp product configuration
 $(call inherit-product, vendor/twrp/config/common.mk)
 
