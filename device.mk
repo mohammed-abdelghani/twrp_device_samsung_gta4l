@@ -22,6 +22,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
 
 PRODUCT_PLATFORM := bengal
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_SHIPPING_API_LEVEL := 29
 
 PRODUCT_PACKAGES += \
     otapreopt_script \
