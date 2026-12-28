@@ -1,6 +1,6 @@
 --- a/partitionmanager.cpp
 +++ b/partitionmanager.cpp
-@@ -2122,8 +2122,12 @@ int TWPartitionManager::Decrypt_Device(string Password, int user_id) {
+@@ -2122,8 +2122,16 @@ int TWPartitionManager::Decrypt_Device(string Password, int user_id) {
  	if (DataManager::GetIntValue(TW_IS_FBE)) {
  #ifdef TW_INCLUDE_FBE
  		if (!Mount_By_Path("/data", true)) // /data has to be mounted for FBE
@@ -9,6 +9,10 @@
 +		// /data may have been unmounted and remounted since boot, which drops
 +		// the fscrypt keys; reload DE keys so spblob/gatekeeper files are readable.
 +		android::keystore::Decrypt_DE();
++		// keystore2 opened its sqlite db before /data was readable and cached an
++		// empty copy; refresh it from /data and restart the service.
++		TWFunc::copy_file("/data/misc/keystore/persistent.sqlite", "/tmp/misc/keystore/persistent.sqlite", 0600);
++		property_set("ctl.restart", "keystore2");
 +
  		bool user_need_decrypt = false;
  		std::vector<users_struct>::iterator iter;
