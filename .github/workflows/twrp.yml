@@ -67,6 +67,11 @@ jobs:
           rsync -a --exclude .git --exclude .github tree/ twrp/device/samsung/gta4l/
           df -h /
 
+      - name: Patch recovery sources
+        run: |
+          cd twrp/bootable/recovery
+          git apply ../device/samsung/gta4l/patches/0001-reload-de-keys-on-fbe-decrypt.patch
+
       - name: Build
         run: |
           cd twrp

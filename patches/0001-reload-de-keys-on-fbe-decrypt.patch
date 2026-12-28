@@ -1,0 +1,15 @@
+--- a/partitionmanager.cpp
++++ b/partitionmanager.cpp
+@@ -2122,8 +2122,12 @@ int TWPartitionManager::Decrypt_Device(string Password, int user_id) {
+ 	if (DataManager::GetIntValue(TW_IS_FBE)) {
+ #ifdef TW_INCLUDE_FBE
+ 		if (!Mount_By_Path("/data", true)) // /data has to be mounted for FBE
+ 			return -1;
+ 
++		// /data may have been unmounted and remounted since boot, which drops
++		// the fscrypt keys; reload DE keys so spblob/gatekeeper files are readable.
++		android::keystore::Decrypt_DE();
++
+ 		bool user_need_decrypt = false;
+ 		std::vector<users_struct>::iterator iter;
+ 		for (iter = Users_List.begin(); iter != Users_List.end(); iter++) {
