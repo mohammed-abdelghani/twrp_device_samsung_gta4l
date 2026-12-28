@@ -70,7 +70,7 @@ jobs:
       - name: Patch recovery sources
         run: |
           cd twrp/bootable/recovery
-          git apply ../device/samsung/gta4l/patches/0001-reload-de-keys-on-fbe-decrypt.patch
+          git apply ../../device/samsung/gta4l/patches/0001-reload-de-keys-on-fbe-decrypt.patch
 
       - name: Build
         run: |
